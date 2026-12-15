@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Admin Dashboard | NotifyUs</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
             --white: #FFFFFF;
             --error-red: #d32f2f;
             --success-green: #2e7d32;
+            --primary-blue: #1a73e8;
             --radius-md: 12px;
             --radius-lg: 20px;
             --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
@@ -38,7 +39,6 @@
             align-items: center;
         }
 
-        /* Loading Overlay */
         .page-loader {
             position: fixed; inset: 0; background: var(--off-white);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -51,7 +51,6 @@
             animation: spin 0.8s linear infinite; margin-bottom: 15px;
         }
 
-        /* Header */
         header {
             width: 100%; background-color: var(--white); display: flex; align-items: center;
             justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid var(--light-gray);
@@ -59,7 +58,6 @@
         }
         .header-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
         .admin-email { font-size: 12px; color: var(--gray); font-weight: 500; }
-        
         .logout-btn {
             background: none; border: 1px solid var(--light-gray); border-radius: var(--radius-md);
             padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
@@ -67,18 +65,27 @@
         }
         .logout-btn:hover { background: #fff0f0; border-color: var(--error-red); }
 
-        /* Main Content */
         main {
-            width: 100%; max-width: 800px; padding: 20px;
+            width: 100%; max-width: 1000px; padding: 20px;
             display: flex; flex-direction: column; gap: 20px;
         }
 
-        /* Stats Grid */
+        /* Tabs */
+        .admin-tabs {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+        }
+        .admin-tab {
+            padding: 10px 16px; border-radius: var(--radius-md);
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            border: 1px solid var(--light-gray); background: var(--white);
+            color: var(--gray); white-space: nowrap;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .admin-tab.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+        /* Stats */
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 10px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;
         }
         .stat-card {
             background: var(--white); border: 1px solid var(--light-gray);
@@ -89,18 +96,113 @@
         .stat-value { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
         .stat-label { font-size: 13px; color: var(--gray); font-weight: 500; }
 
-        /* Section Panels */
+        /* Panels */
         .admin-section {
             background: var(--white); border: 1px solid var(--light-gray);
             border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);
+            display: none;
         }
+        .admin-section.active { display: block; }
         .section-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 20px; border-bottom: 1px solid var(--light-gray); padding-bottom: 10px;
         }
         .section-header h2 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
-        /* Pending Organisations List */
+        /* Default Posts */
+        .default-post-item {
+            border: 1px solid var(--light-gray); border-radius: var(--radius-md);
+            padding: 16px; background: var(--off-white); margin-bottom: 12px;
+        }
+        .default-post-item:last-child { margin-bottom: 0; }
+        .default-post-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+        .default-post-message { font-size: 13px; color: var(--gray); line-height: 1.5; margin-bottom: 8px; white-space: pre-wrap; }
+        .default-post-meta { font-size: 11px; color: var(--gray); margin-bottom: 10px; }
+        .default-post-actions { display: flex; gap: 8px; }
+
+        .btn-action {
+            padding: 8px 12px; border-radius: var(--radius-md); font-size: 12px;
+            font-weight: 600; cursor: pointer; border: 1px solid transparent;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-primary { background: var(--black); color: var(--white); }
+        .btn-primary:hover { background: var(--dark-gray); }
+        .btn-secondary { background: var(--white); color: var(--black); border-color: var(--light-gray); }
+        .btn-secondary:hover { background: var(--off-white); }
+        .btn-danger { background: #ffebee; color: var(--error-red); border-color: #ffcdd2; }
+        .btn-danger:hover { background: var(--error-red); color: var(--white); }
+
+        /* Form for default post */
+        .form-card {
+            background: var(--white); border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;
+        }
+        .form-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--dark-gray); margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 11px 12px; border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md); font-family: inherit; font-size: 13px; outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--black); }
+        .form-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+        /* Users table */
+        .users-table-wrap { overflow-x: auto; }
+        .users-table {
+            width: 100%; border-collapse: collapse; font-size: 13px;
+        }
+        .users-table th {
+            text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 800;
+            color: var(--gray); text-transform: uppercase; letter-spacing: 0.4px;
+            border-bottom: 2px solid var(--light-gray); white-space: nowrap;
+        }
+        .users-table td {
+            padding: 10px 12px; border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        .users-table tr:last-child td { border-bottom: none; }
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+        .user-avatar {
+            width: 36px; height: 36px; border-radius: 50%; background: var(--black);
+            color: var(--white); display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 12px; overflow: hidden; flex-shrink: 0;
+        }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-name { font-weight: 700; font-size: 13px; }
+        .user-email { font-size: 11px; color: var(--gray); }
+        .status-pill {
+            display: inline-block; padding: 3px 8px; border-radius: 9999px;
+            font-size: 10px; font-weight: 800; text-transform: uppercase;
+        }
+        .status-pill.active { background: #e8f7ee; color: #146a3c; }
+        .status-pill.pending { background: #fff7e6; color: #b45309; }
+        .status-pill.rejected { background: #ffebee; color: #b71c1c; }
+
+        /* Communities list */
+        .community-admin-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 14px; border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md); background: var(--off-white); margin-bottom: 10px;
+        }
+        .community-admin-item:last-child { margin-bottom: 0; }
+        .community-admin-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .community-admin-logo {
+            width: 44px; height: 44px; border-radius: 10px; background: var(--black);
+            color: var(--white); display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0;
+        }
+        .community-admin-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .community-admin-details h3 { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+        .community-admin-details p { font-size: 12px; color: var(--gray); }
+        .community-members-count {
+            background: var(--black); color: var(--white);
+            padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Pending orgs */
         .org-item {
             display: flex; align-items: center; justify-content: space-between;
             padding: 15px; border: 1px solid var(--light-gray); border-radius: var(--radius-md);
@@ -109,20 +211,25 @@
         .org-item:last-child { margin-bottom: 0; }
         .org-details h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
         .org-details p { font-size: 12px; color: var(--gray); }
-        
         .org-actions { display: flex; gap: 8px; }
-        .btn-action {
-            padding: 8px 12px; border-radius: var(--radius-md); font-size: 12px;
-            font-weight: 600; cursor: pointer; border: 1px solid transparent;
-        }
-        .btn-approve { background: var(--black); color: var(--white); }
-        .btn-approve:hover { background: var(--dark-gray); }
-        .btn-reject { background: transparent; color: var(--error-red); border-color: var(--error-red); }
-        .btn-reject:hover { background: #fff0f0; }
 
         .empty-state {
             text-align: center; padding: 30px; color: var(--gray); font-size: 14px;
             background: var(--off-white); border-radius: var(--radius-md);
+        }
+
+        /* Search input for tables */
+        .table-search {
+            width: 100%; padding: 10px 14px; border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md); font-family: inherit; font-size: 13px;
+            outline: none; margin-bottom: 14px;
+        }
+        .table-search:focus { border-color: var(--black); }
+
+        .spinner {
+            width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite;
+            display: inline-block; vertical-align: middle;
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -130,13 +237,11 @@
 </head>
 <body>
 
-    <!-- Page Loader -->
     <div class="page-loader" id="pageLoader">
         <div class="spinner-dark"></div>
         <p style="font-size:14px; color:var(--gray);">Verifying Admin Access...</p>
     </div>
 
-    <!-- HEADER -->
     <header id="adminHeader" style="display: none;">
         <div>
             <div class="header-title"><i class="ph ph-shield-check"></i> Admin Control Panel</div>
@@ -147,10 +252,9 @@
         </button>
     </header>
 
-    <!-- MAIN CONTENT -->
     <main id="adminMain" style="display: none;">
-        
-        <!-- Stats Grid -->
+
+        <!-- Stats -->
         <div class="stats-grid">
             <div class="stat-card">
                 <i class="ph ph-users"></i>
@@ -167,15 +271,108 @@
                 <div class="stat-value" id="statPendingOrgs">-</div>
                 <div class="stat-label">Pending Approvals</div>
             </div>
+            <div class="stat-card">
+                <i class="ph ph-megaphone"></i>
+                <div class="stat-value" id="statDefaultPosts">-</div>
+                <div class="stat-label">Default Posts</div>
+            </div>
         </div>
 
-        <!-- Pending Approvals Section -->
-        <div class="admin-section">
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" id="tabDefaults" onclick="switchAdminTab('defaults')">
+                <i class="ph ph-megaphone"></i> Default Posts
+            </button>
+            <button class="admin-tab" id="tabUsers" onclick="switchAdminTab('users')">
+                <i class="ph ph-users"></i> All Users
+            </button>
+            <button class="admin-tab" id="tabCommunities" onclick="switchAdminTab('communities')">
+                <i class="ph ph-buildings"></i> Communities
+            </button>
+            <button class="admin-tab" id="tabPending" onclick="switchAdminTab('pending')">
+                <i class="ph ph-list-checks"></i> Pending Organisations
+            </button>
+        </div>
+
+        <!-- DEFAULT POSTS SECTION -->
+        <div class="admin-section active" id="sectionDefaults">
+            <div class="section-header">
+                <h2><i class="ph ph-megaphone"></i> Default Posts (For New Users Without Communities)</h2>
+            </div>
+
+            <!-- Create/Edit Form -->
+            <div class="form-card">
+                <h3 id="defaultPostFormTitle"><i class="ph ph-plus-circle"></i> Add New Default Post</h3>
+                <div class="form-group">
+                    <label>Post Title</label>
+                    <input type="text" id="defaultPostTitle" placeholder="e.g. Welcome to Notify Us We Chat">
+                </div>
+                <div class="form-group">
+                    <label>Post Message</label>
+                    <textarea id="defaultPostMessage" placeholder="Write the message body..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Author Name (Optional — defaults to "Notify Us We Chat")</label>
+                    <input type="text" id="defaultPostAuthor" placeholder="Notify Us We Chat">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-action btn-primary" id="saveDefaultPostBtn" onclick="saveDefaultPost()">
+                        <i class="ph ph-check-circle"></i> Save Default Post
+                    </button>
+                    <button class="btn-action btn-secondary" id="cancelDefaultPostBtn" onclick="cancelDefaultPostEdit()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- List -->
+            <div id="defaultPostsList">
+                <div class="empty-state">Loading default posts...</div>
+            </div>
+        </div>
+
+        <!-- USERS SECTION -->
+        <div class="admin-section" id="sectionUsers">
+            <div class="section-header">
+                <h2><i class="ph ph-users"></i> All Users</h2>
+            </div>
+            <input type="text" class="table-search" id="userSearchInput" placeholder="Search users by name, email, or phone..." oninput="renderUsersTable()">
+            <div class="users-table-wrap">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Active Community</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray);">Loading users...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- COMMUNITIES SECTION -->
+        <div class="admin-section" id="sectionCommunities">
+            <div class="section-header">
+                <h2><i class="ph ph-buildings"></i> All Communities</h2>
+            </div>
+            <input type="text" class="table-search" id="communitySearchInput" placeholder="Search communities by name..." oninput="renderCommunitiesList()">
+            <div id="communitiesListContainer">
+                <div class="empty-state">Loading communities...</div>
+            </div>
+        </div>
+
+        <!-- PENDING ORGS SECTION -->
+        <div class="admin-section" id="sectionPending">
             <div class="section-header">
                 <h2><i class="ph ph-list-checks"></i> Pending Organisations</h2>
             </div>
             <div id="pendingOrgsList">
-                <!-- Injected via JS -->
+                <div class="empty-state">Loading pending organisations...</div>
             </div>
         </div>
 
@@ -183,8 +380,11 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, doc, updateDoc, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+        import {
+            getFirestore, collection, getDocs, doc, updateDoc, query, where,
+            addDoc, deleteDoc, getDoc, serverTimestamp, orderBy
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDpsMtyCLLzLHQ1tqdvgYczBqqNqTIuBUQ",
@@ -206,107 +406,349 @@
             "notifyuswechat@gmail.com"
         ];
 
-        // DOM Elements
-        const pageLoader = document.getElementById('pageLoader');
-        const adminHeader = document.getElementById('adminHeader');
-        const adminMain = document.getElementById('adminMain');
-        const adminEmailDisplay = document.getElementById('adminEmailDisplay');
-        const logoutBtn = document.getElementById('logoutBtn');
-        
-        const statTotalUsers = document.getElementById('statTotalUsers');
-        const statTotalOrgs = document.getElementById('statTotalOrgs');
-        const statPendingOrgs = document.getElementById('statPendingOrgs');
-        const pendingOrgsList = document.getElementById('pendingOrgsList');
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+        const initials = n => (n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
-        // 1. Enforce Auth & Admin Check
+        let allUsers = [];
+        let allOrgs = [];
+        let defaultPosts = [];
+        let editingDefaultPostId = null;
+
+        /* =====================================================
+           1. AUTH CHECK
+        ===================================================== */
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 window.location.replace('admin-login.html');
                 return;
             }
-
-            // Strict Email Verification
-            if (!ALLOWED_EMAILS.includes(user.email.toLowerCase())) {
+            if (!ALLOWED_EMAILS.includes((user.email || "").toLowerCase())) {
                 await signOut(auth);
                 window.location.replace('admin-login.html');
                 return;
             }
 
-            // Access Granted
-            adminEmailDisplay.textContent = user.email;
-            pageLoader.classList.add('hidden');
-            adminHeader.style.display = 'flex';
-            adminMain.style.display = 'flex';
+            $("adminEmailDisplay").textContent = user.email;
+            $("pageLoader").classList.add('hidden');
+            $("adminHeader").style.display = 'flex';
+            $("adminMain").style.display = 'flex';
 
-            // Load Dashboard Data
-            loadDashboardData();
+            await loadAllData();
         });
 
-        // 2. Fetch Data
-        async function loadDashboardData() {
+        /* =====================================================
+           2. LOAD ALL DATA
+        ===================================================== */
+        async function loadAllData() {
             try {
-                // Total Users (Fetching first 100 for demo, use aggregate count in production)
+                // Users
                 const usersSnap = await getDocs(collection(db, "users"));
-                statTotalUsers.textContent = usersSnap.size;
+                allUsers = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                allUsers.sort((a, b) => (a.fullName || "").localeCompare(b.fullName || ""));
+                $("statTotalUsers").textContent = allUsers.length;
 
-                // Total Organisations
+                // Organisations
                 const orgsSnap = await getDocs(collection(db, "organisations"));
-                statTotalOrgs.textContent = orgsSnap.size;
+                allOrgs = orgsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                $("statTotalOrgs").textContent = allOrgs.length;
 
-                // Pending Organisations
-                const pendingQuery = query(collection(db, "organisations"), where("status", "==", "pending_review"));
-                const pendingSnap = await getDocs(pendingQuery);
-                statPendingOrgs.textContent = pendingSnap.size;
+                const pendingOrgs = allOrgs.filter(o => o.status === "pending_review");
+                $("statPendingOrgs").textContent = pendingOrgs.length;
 
-                // Render Pending List
-                if (pendingSnap.empty) {
-                    pendingOrgsList.innerHTML = `<div class="empty-state">No organisations are currently pending review.</div>`;
+                // Pending orgs list
+                if (!pendingOrgs.length) {
+                    $("pendingOrgsList").innerHTML = `<div class="empty-state">No organisations are currently pending review.</div>`;
                 } else {
-                    pendingOrgsList.innerHTML = '';
-                    pendingSnap.forEach(docSnap => {
-                        const org = docSnap.data();
-                        const div = document.createElement('div');
-                        div.className = 'org-item';
-                        div.innerHTML = `
+                    $("pendingOrgsList").innerHTML = pendingOrgs.map(org => `
+                        <div class="org-item">
                             <div class="org-details">
-                                <h3>${org.name}</h3>
-                                <p>${org.category} · ${org.location?.country || 'Unknown Location'}</p>
+                                <h3>${esc(org.name)}</h3>
+                                <p>${esc(org.category || "Organisation")} · ${esc(org.location?.country || "Unknown")}</p>
                             </div>
                             <div class="org-actions">
-                                <button class="btn-action btn-reject" onclick="handleAction('${docSnap.id}', 'rejected')">Reject</button>
-                                <button class="btn-action btn-approve" onclick="handleAction('${docSnap.id}', 'active')">Approve</button>
+                                <button class="btn-action btn-danger" onclick="handleOrgAction('${esc(org.id)}', 'rejected')">Reject</button>
+                                <button class="btn-action btn-primary" onclick="handleOrgAction('${esc(org.id)}', 'active')">Approve</button>
                             </div>
-                        `;
-                        pendingOrgsList.appendChild(div);
-                    });
+                        </div>
+                    `).join("");
                 }
 
-            } catch (error) {
-                console.error("Error loading dashboard data:", error);
+                // Default posts
+                await loadDefaultPosts();
+
+                // Render Users & Communities
+                renderUsersTable();
+                renderCommunitiesList();
+
+            } catch (err) {
+                console.error("Load data error:", err);
             }
         }
 
-        // 3. Handle Approvals/Rejections
-        window.handleAction = async (orgId, newStatus) => {
-            if (!confirm(`Are you sure you want to mark this organisation as ${newStatus.toUpperCase()}?`)) return;
+        /* =====================================================
+           3. TABS
+        ===================================================== */
+        window.switchAdminTab = function(tab) {
+            document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
 
-            try {
-                const orgRef = doc(db, "organisations", orgId);
-                await updateDoc(orgRef, { status: newStatus });
-                // Refresh data
-                loadDashboardData();
-            } catch (error) {
-                console.error("Error updating status:", error);
-                alert("Failed to update organisation status.");
+            if (tab === "defaults") {
+                $("tabDefaults").classList.add("active");
+                $("sectionDefaults").classList.add("active");
+            } else if (tab === "users") {
+                $("tabUsers").classList.add("active");
+                $("sectionUsers").classList.add("active");
+            } else if (tab === "communities") {
+                $("tabCommunities").classList.add("active");
+                $("sectionCommunities").classList.add("active");
+            } else if (tab === "pending") {
+                $("tabPending").classList.add("active");
+                $("sectionPending").classList.add("active");
             }
         };
 
-        // 4. Logout
-        logoutBtn.addEventListener('click', async () => {
+        /* =====================================================
+           4. DEFAULT POSTS MANAGEMENT
+        ===================================================== */
+        async function loadDefaultPosts() {
+            try {
+                const snap = await getDocs(collection(db, "platformDefaults"));
+                defaultPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                defaultPosts.sort((a, b) => {
+                    const tA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+                    const tB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+                    return tA - tB;
+                });
+                $("statDefaultPosts").textContent = defaultPosts.length;
+                renderDefaultPostsList();
+            } catch (err) {
+                console.error("Load default posts error:", err);
+                $("defaultPostsList").innerHTML = `<div class="empty-state">Failed to load default posts.</div>`;
+            }
+        }
+
+        function renderDefaultPostsList() {
+            const container = $("defaultPostsList");
+            if (!defaultPosts.length) {
+                container.innerHTML = `<div class="empty-state">No default posts created yet. Add one above.</div>`;
+                return;
+            }
+            container.innerHTML = defaultPosts.map(p => `
+                <div class="default-post-item">
+                    <div class="default-post-title">${esc(p.title || "Untitled")}</div>
+                    <div class="default-post-message">${esc(p.message || "")}</div>
+                    <div class="default-post-meta">
+                        <i class="ph ph-user"></i> ${esc(p.authorName || "Notify Us We Chat")}
+                        ${p.createdAt ? ` · ${p.createdAt.toDate ? p.createdAt.toDate().toLocaleString() : ""}` : ""}
+                    </div>
+                    <div class="default-post-actions">
+                        <button class="btn-action btn-secondary" onclick="editDefaultPost('${esc(p.id)}')">
+                            <i class="ph ph-pencil"></i> Edit
+                        </button>
+                        <button class="btn-action btn-danger" onclick="deleteDefaultPost('${esc(p.id)}')">
+                            <i class="ph ph-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.editDefaultPost = function(postId) {
+            const post = defaultPosts.find(p => p.id === postId);
+            if (!post) return;
+            editingDefaultPostId = postId;
+            $("defaultPostTitle").value = post.title || "";
+            $("defaultPostMessage").value = post.message || "";
+            $("defaultPostAuthor").value = post.authorName || "";
+            $("defaultPostFormTitle").innerHTML = `<i class="ph ph-pencil"></i> Edit Default Post`;
+            $("cancelDefaultPostBtn").style.display = "inline-flex";
+            $("defaultPostTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+
+        window.cancelDefaultPostEdit = function() {
+            editingDefaultPostId = null;
+            $("defaultPostTitle").value = "";
+            $("defaultPostMessage").value = "";
+            $("defaultPostAuthor").value = "";
+            $("defaultPostFormTitle").innerHTML = `<i class="ph ph-plus-circle"></i> Add New Default Post`;
+            $("cancelDefaultPostBtn").style.display = "none";
+        };
+
+        window.saveDefaultPost = async function() {
+            const title = $("defaultPostTitle").value.trim();
+            const message = $("defaultPostMessage").value.trim();
+            const authorName = $("defaultPostAuthor").value.trim() || "Notify Us We Chat";
+
+            if (!title || !message) {
+                alert("Title and message are required.");
+                return;
+            }
+
+            const btn = $("saveDefaultPostBtn");
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> Saving...`;
+
+            try {
+                if (editingDefaultPostId) {
+                    await updateDoc(doc(db, "platformDefaults", editingDefaultPostId), {
+                        title,
+                        message,
+                        authorName,
+                        updatedAt: serverTimestamp()
+                    });
+                    alert("Default post updated.");
+                } else {
+                    await addDoc(collection(db, "platformDefaults"), {
+                        title,
+                        message,
+                        authorName,
+                        authorPhoto: "https://res.cloudinary.com/dp81zzxlh/image/upload/v1796818932/NOTIFYUS_LOGO_pudqti.jpg",
+                        authorPosition: "Official Platform",
+                        createdAt: serverTimestamp()
+                    });
+                    alert("Default post created.");
+                }
+
+                cancelDefaultPostEdit();
+                await loadDefaultPosts();
+            } catch (err) {
+                console.error("Save default post error:", err);
+                alert("Failed to save: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="ph ph-check-circle"></i> Save Default Post`;
+            }
+        };
+
+        window.deleteDefaultPost = async function(postId) {
+            if (!confirm("Delete this default post permanently?")) return;
+            try {
+                await deleteDoc(doc(db, "platformDefaults", postId));
+                await loadDefaultPosts();
+                alert("Default post deleted.");
+            } catch (err) {
+                console.error("Delete default post error:", err);
+                alert("Failed to delete: " + err.message);
+            }
+        };
+
+        /* =====================================================
+           5. USERS TABLE
+        ===================================================== */
+        window.renderUsersTable = function() {
+            const term = ($("userSearchInput").value || "").trim().toLowerCase();
+            const tbody = $("usersTableBody");
+
+            // Build a community name lookup
+            const orgLookup = {};
+            allOrgs.forEach(o => { orgLookup[o.id] = o.name; });
+
+            const filtered = allUsers.filter(u => {
+                if (!term) return true;
+                const name = (u.fullName || "").toLowerCase();
+                const email = (u.email || "").toLowerCase();
+                const phone = (u.phoneNumber || "").toLowerCase();
+                return name.includes(term) || email.includes(term) || phone.includes(term);
+            });
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray);">No users found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(u => {
+                const avatarHtml = u.photoURL
+                    ? `<img src="${esc(u.photoURL)}" alt="">`
+                    : initials(u.fullName || "U");
+                const communityName = u.activeCommunityId ? (orgLookup[u.activeCommunityId] || u.activeCommunityId) : "—";
+                const status = (u.accountStatus || "active").toLowerCase();
+                const phone = u.phoneNumber || "—";
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar">${avatarHtml}</div>
+                                <div>
+                                    <div class="user-name">${esc(u.fullName || "Unknown")}</div>
+                                    ${u.nickname ? `<div class="user-email">@${esc(u.nickname)}</div>` : ""}
+                                </div>
+                            </div>
+                        </td>
+                        <td>${esc(u.email || "—")}</td>
+                        <td>${esc(phone)}</td>
+                        <td>${esc(communityName)}</td>
+                        <td><span class="status-pill ${esc(status)}">${esc(status)}</span></td>
+                    </tr>
+                `;
+            }).join("");
+        };
+
+        /* =====================================================
+           6. COMMUNITIES LIST
+        ===================================================== */
+        window.renderCommunitiesList = function() {
+            const term = ($("communitySearchInput").value || "").trim().toLowerCase();
+            const container = $("communitiesListContainer");
+
+            const filtered = allOrgs.filter(o => {
+                if (!term) return true;
+                return (o.name || "").toLowerCase().includes(term);
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="empty-state">No communities found.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(org => {
+                const logoHtml = org.logoUrl
+                    ? `<img src="${esc(org.logoUrl)}" alt="">`
+                    : initials(org.name || "C");
+                const members = Number(org.membersCount || 0);
+
+                return `
+                    <div class="community-admin-item">
+                        <div class="community-admin-info">
+                            <div class="community-admin-logo">${logoHtml}</div>
+                            <div class="community-admin-details">
+                                <h3>${esc(org.name || "Unnamed")}</h3>
+                                <p>${esc(org.category || "Organisation")} · ${esc(org.location?.country || org.country || "Unknown")}</p>
+                            </div>
+                        </div>
+                        <div class="community-members-count">
+                            <i class="ph ph-users"></i> ${members} member${members === 1 ? "" : "s"}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        /* =====================================================
+           7. APPROVE / REJECT ORGANISATIONS
+        ===================================================== */
+        window.handleOrgAction = async function(orgId, newStatus) {
+            if (!confirm(`Mark this organisation as ${newStatus.toUpperCase()}?`)) return;
+            try {
+                await updateDoc(doc(db, "organisations", orgId), { status: newStatus });
+                await loadAllData();
+                alert("Status updated.");
+            } catch (err) {
+                console.error("Org action error:", err);
+                alert("Failed to update: " + err.message);
+            }
+        };
+
+        /* =====================================================
+           8. LOGOUT
+        ===================================================== */
+        $("logoutBtn").addEventListener("click", async () => {
             await signOut(auth);
             window.location.replace('admin-login.html');
         });
 
+        window.switchAdminTab = switchAdminTab;
     </script>
 </body>
 </html>
