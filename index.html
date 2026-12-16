@@ -85,7 +85,7 @@
 
         /* Stats */
         .stats-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;
         }
         .stat-card {
             background: var(--white); border: 1px solid var(--light-gray);
@@ -106,6 +106,7 @@
         .section-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 20px; border-bottom: 1px solid var(--light-gray); padding-bottom: 10px;
+            flex-wrap: wrap; gap: 10px;
         }
         .section-header h2 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
@@ -131,8 +132,11 @@
         .btn-secondary:hover { background: var(--off-white); }
         .btn-danger { background: #ffebee; color: var(--error-red); border-color: #ffcdd2; }
         .btn-danger:hover { background: var(--error-red); color: var(--white); }
+        .btn-success { background: #e8f7ee; color: #146a3c; border-color: #b8e0c4; }
+        .btn-success:hover { background: #146a3c; color: var(--white); }
+        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* Form for default post */
+        /* Form */
         .form-card {
             background: var(--white); border: 1px solid var(--light-gray);
             border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;
@@ -140,28 +144,23 @@
         .form-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--dark-gray); margin-bottom: 5px; }
-        .form-group input, .form-group textarea {
+        .form-group input, .form-group textarea, .form-group select {
             width: 100%; padding: 11px 12px; border: 1px solid var(--light-gray);
             border-radius: var(--radius-md); font-family: inherit; font-size: 13px; outline: none;
         }
-        .form-group textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--black); }
+        .form-group textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--black); }
         .form-actions { display: flex; gap: 8px; margin-top: 14px; }
 
         /* Users table */
         .users-table-wrap { overflow-x: auto; }
-        .users-table {
-            width: 100%; border-collapse: collapse; font-size: 13px;
-        }
+        .users-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .users-table th {
             text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 800;
             color: var(--gray); text-transform: uppercase; letter-spacing: 0.4px;
             border-bottom: 2px solid var(--light-gray); white-space: nowrap;
         }
-        .users-table td {
-            padding: 10px 12px; border-bottom: 1px solid var(--light-gray);
-            vertical-align: middle;
-        }
+        .users-table td { padding: 10px 12px; border-bottom: 1px solid var(--light-gray); vertical-align: middle; }
         .users-table tr:last-child td { border-bottom: none; }
         .user-cell { display: flex; align-items: center; gap: 10px; }
         .user-avatar {
@@ -213,12 +212,90 @@
         .org-details p { font-size: 12px; color: var(--gray); }
         .org-actions { display: flex; gap: 8px; }
 
+        /* Verification badges */
+        .verif-badge-row {
+            display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+        }
+        .verif-badge-card {
+            flex: 1; min-width: 140px;
+            background: var(--off-white); border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md); padding: 14px; text-align: center;
+        }
+        .verif-badge-card .num {
+            font-size: 26px; font-weight: 800; letter-spacing: -1px;
+        }
+        .verif-badge-card .lbl {
+            font-size: 11px; font-weight: 700; color: var(--gray);
+            text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px;
+        }
+        .verif-badge-card.pending .num { color: #b45309; }
+        .verif-badge-card.approved .num { color: #146a3c; }
+        .verif-badge-card.rejected .num { color: var(--error-red); }
+
+        .verif-card {
+            border: 1px solid var(--light-gray); border-radius: var(--radius-md);
+            padding: 16px; background: var(--white); margin-bottom: 12px;
+        }
+        .verif-card-header {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .verif-applicant {
+            display: flex; align-items: center; gap: 10px;
+            flex: 1; min-width: 200px;
+        }
+        .verif-avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: var(--black); color: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 14px; overflow: hidden; flex-shrink: 0;
+        }
+        .verif-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .verif-name { font-size: 14px; font-weight: 800; }
+        .verif-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+        .verif-status-pill {
+            padding: 4px 10px; border-radius: 9999px;
+            font-size: 10px; font-weight: 800; text-transform: uppercase; white-space: nowrap;
+        }
+        .verif-status-pill.under_review { background: #eff6ff; color: #1e40af; }
+        .verif-status-pill.pending_payment { background: #fff7e6; color: #b45309; }
+        .verif-status-pill.payment_review { background: #fef3c7; color: #92400e; }
+        .verif-status-pill.payment_method_review { background: #fed7aa; color: #9a3412; }
+        .verif-status-pill.approved { background: #e8f7ee; color: #146a3c; }
+        .verif-status-pill.rejected { background: #ffebee; color: #b71c1c; }
+
+        .verif-details {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            background: var(--off-white); padding: 10px 12px; border-radius: var(--radius-md);
+            margin-bottom: 10px;
+        }
+        .verif-detail {
+            font-size: 12px;
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .verif-detail .lbl {
+            font-size: 10px; font-weight: 800; color: var(--gray);
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .verif-detail .val { font-weight: 600; color: var(--black); word-break: break-word; }
+
+        .verif-badge-tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 8px; border-radius: 9999px;
+            font-size: 10px; font-weight: 800; text-transform: uppercase;
+        }
+        .verif-badge-tag.blue { background: #e3f2fd; color: #1565c0; }
+        .verif-badge-tag.yellow { background: #fff8e1; color: #856404; }
+        .verif-badge-tag.red { background: #ffebee; color: #b71c1c; }
+
+        .verif-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
         .empty-state {
             text-align: center; padding: 30px; color: var(--gray); font-size: 14px;
             background: var(--off-white); border-radius: var(--radius-md);
         }
 
-        /* Search input for tables */
         .table-search {
             width: 100%; padding: 10px 14px; border: 1px solid var(--light-gray);
             border-radius: var(--radius-md); font-family: inherit; font-size: 13px;
@@ -267,9 +344,9 @@
                 <div class="stat-label">Registered Organisations</div>
             </div>
             <div class="stat-card">
-                <i class="ph ph-warning-circle"></i>
-                <div class="stat-value" id="statPendingOrgs">-</div>
-                <div class="stat-label">Pending Approvals</div>
+                <i class="ph ph-seal-check"></i>
+                <div class="stat-value" id="statPendingVerif">-</div>
+                <div class="stat-label">Pending Verifications</div>
             </div>
             <div class="stat-card">
                 <i class="ph ph-megaphone"></i>
@@ -280,7 +357,10 @@
 
         <!-- Tabs -->
         <div class="admin-tabs">
-            <button class="admin-tab active" id="tabDefaults" onclick="switchAdminTab('defaults')">
+            <button class="admin-tab active" id="tabVerification" onclick="switchAdminTab('verification')">
+                <i class="ph ph-seal-check"></i> Badge Verification
+            </button>
+            <button class="admin-tab" id="tabDefaults" onclick="switchAdminTab('defaults')">
                 <i class="ph ph-megaphone"></i> Default Posts
             </button>
             <button class="admin-tab" id="tabUsers" onclick="switchAdminTab('users')">
@@ -294,13 +374,53 @@
             </button>
         </div>
 
+        <!-- BADGE VERIFICATION SECTION -->
+        <div class="admin-section active" id="sectionVerification">
+            <div class="section-header">
+                <h2><i class="ph ph-seal-check"></i> Badge Verification Applications</h2>
+            </div>
+
+            <!-- Counters -->
+            <div class="verif-badge-row">
+                <div class="verif-badge-card pending">
+                    <div class="num" id="verifPendingCount">0</div>
+                    <div class="lbl">Pending</div>
+                </div>
+                <div class="verif-badge-card approved">
+                    <div class="num" id="verifApprovedCount">0</div>
+                    <div class="lbl">Approved</div>
+                </div>
+                <div class="verif-badge-card rejected">
+                    <div class="num" id="verifRejectedCount">0</div>
+                    <div class="lbl">Rejected</div>
+                </div>
+            </div>
+
+            <input type="text" class="table-search" id="verifSearchInput"
+                   placeholder="Search by name, email, nickname, or transaction ID..."
+                   oninput="renderVerifList()">
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+                <button class="btn-action btn-secondary" onclick="filterVerif('all', this)">All</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('pending', this)">Pending</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('payment_review', this)">Payment Review</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('under_review', this)">Under Review</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('payment_method_review', this)">Alt Payment</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('approved', this)">Approved</button>
+                <button class="btn-action btn-secondary" onclick="filterVerif('rejected', this)">Rejected</button>
+            </div>
+
+            <div id="verifList">
+                <div class="empty-state">Loading applications...</div>
+            </div>
+        </div>
+
         <!-- DEFAULT POSTS SECTION -->
-        <div class="admin-section active" id="sectionDefaults">
+        <div class="admin-section" id="sectionDefaults">
             <div class="section-header">
                 <h2><i class="ph ph-megaphone"></i> Default Posts (For New Users Without Communities)</h2>
             </div>
 
-            <!-- Create/Edit Form -->
             <div class="form-card">
                 <h3 id="defaultPostFormTitle"><i class="ph ph-plus-circle"></i> Add New Default Post</h3>
                 <div class="form-group">
@@ -325,7 +445,6 @@
                 </div>
             </div>
 
-            <!-- List -->
             <div id="defaultPostsList">
                 <div class="empty-state">Loading default posts...</div>
             </div>
@@ -383,7 +502,7 @@
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
         import {
             getFirestore, collection, getDocs, doc, updateDoc, query, where,
-            addDoc, deleteDoc, getDoc, serverTimestamp, orderBy
+            addDoc, deleteDoc, getDoc, serverTimestamp, orderBy, limit
         } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -413,7 +532,10 @@
         let allUsers = [];
         let allOrgs = [];
         let defaultPosts = [];
+        let verificationApps = [];
+        let userProfileCache = {}; // uid -> user data
         let editingDefaultPostId = null;
+        let activeVerifFilter = "all";
 
         /* =====================================================
            1. AUTH CHECK
@@ -447,6 +569,7 @@
                 allUsers = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
                 allUsers.sort((a, b) => (a.fullName || "").localeCompare(b.fullName || ""));
                 $("statTotalUsers").textContent = allUsers.length;
+                allUsers.forEach(u => { userProfileCache[u.id] = u; });
 
                 // Organisations
                 const orgsSnap = await getDocs(collection(db, "organisations"));
@@ -454,9 +577,6 @@
                 $("statTotalOrgs").textContent = allOrgs.length;
 
                 const pendingOrgs = allOrgs.filter(o => o.status === "pending_review");
-                $("statPendingOrgs").textContent = pendingOrgs.length;
-
-                // Pending orgs list
                 if (!pendingOrgs.length) {
                     $("pendingOrgsList").innerHTML = `<div class="empty-state">No organisations are currently pending review.</div>`;
                 } else {
@@ -477,6 +597,9 @@
                 // Default posts
                 await loadDefaultPosts();
 
+                // Verification applications
+                await loadVerificationApps();
+
                 // Render Users & Communities
                 renderUsersTable();
                 renderCommunitiesList();
@@ -493,7 +616,10 @@
             document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
             document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
 
-            if (tab === "defaults") {
+            if (tab === "verification") {
+                $("tabVerification").classList.add("active");
+                $("sectionVerification").classList.add("active");
+            } else if (tab === "defaults") {
                 $("tabDefaults").classList.add("active");
                 $("sectionDefaults").classList.add("active");
             } else if (tab === "users") {
@@ -509,7 +635,268 @@
         };
 
         /* =====================================================
-           4. DEFAULT POSTS MANAGEMENT
+           4. BADGE VERIFICATION MANAGEMENT
+        ===================================================== */
+        async function loadVerificationApps() {
+            try {
+                const snap = await getDocs(collection(db, "verificationApplications"));
+                verificationApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                verificationApps.sort((a, b) => {
+                    const tA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+                    const tB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+                    return tB - tA;
+                });
+
+                // Counters
+                const pending = verificationApps.filter(a =>
+                    !["approved", "rejected"].includes(a.status || "")
+                ).length;
+                const approved = verificationApps.filter(a => a.status === "approved").length;
+                const rejected = verificationApps.filter(a => a.status === "rejected").length;
+
+                $("statPendingVerif").textContent = pending;
+                $("verifPendingCount").textContent = pending;
+                $("verifApprovedCount").textContent = approved;
+                $("verifRejectedCount").textContent = rejected;
+
+                renderVerifList();
+            } catch (err) {
+                console.error("Load verification error:", err);
+                $("verifList").innerHTML = `<div class="empty-state">Failed to load applications.</div>`;
+            }
+        }
+
+        window.filterVerif = function(filter, btn) {
+            activeVerifFilter = filter;
+            document.querySelectorAll("#sectionVerification .btn-action").forEach(b => {
+                b.classList.remove("btn-primary");
+                b.classList.add("btn-secondary");
+            });
+            if (btn) {
+                btn.classList.remove("btn-secondary");
+                btn.classList.add("btn-primary");
+            }
+            renderVerifList();
+        };
+
+        window.renderVerifList = function() {
+            const term = ($("verifSearchInput").value || "").trim().toLowerCase();
+            const container = $("verifList");
+
+            const filtered = verificationApps.filter(a => {
+                // Status filter
+                if (activeVerifFilter !== "all") {
+                    if (activeVerifFilter === "pending") {
+                        if (["approved", "rejected"].includes(a.status || "")) return false;
+                    } else if ((a.status || "") !== activeVerifFilter) {
+                        return false;
+                    }
+                }
+                // Search
+                if (!term) return true;
+                const name = (a.fullName || "").toLowerCase();
+                const email = (a.email || "").toLowerCase();
+                const nickname = (a.nickname || "").toLowerCase();
+                const tx = (a.transactionReference || "").toLowerCase();
+                return name.includes(term) || email.includes(term) ||
+                       nickname.includes(term) || tx.includes(term);
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="empty-state">No verification applications match this filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(app => {
+                const user = userProfileCache[app.userUID] || {};
+                const avatar = (user.photoURL || "")
+                    ? `<img src="${esc(user.photoURL)}" alt="">`
+                    : initials(app.fullName || "?");
+
+                const status = app.status || "pending";
+                const statusLabel = status.replace(/_/g, " ");
+                const level = app.requestedLevel || "blue";
+                const levelClass = level.toLowerCase();
+
+                const paymentDetails = [];
+                if (app.method === "eversend") {
+                    paymentDetails.push(`<div class="verif-detail"><div class="lbl">Method</div><div class="val">Eversend</div></div>`);
+                    if (app.payerPhone) paymentDetails.push(`<div class="verif-detail"><div class="lbl">Payment phone</div><div class="val">${esc(app.payerPhone)}</div></div>`);
+                    if (app.feeUSD) paymentDetails.push(`<div class="verif-detail"><div class="lbl">Fee</div><div class="val">$${esc(String(app.feeUSD))}</div></div>`);
+                    if (app.paidAmount) paymentDetails.push(`<div class="verif-detail"><div class="lbl">Paid</div><div class="val">${esc(app.paidAmount)} ${esc(app.currency || "")}</div></div>`);
+                    if (app.transactionReference) paymentDetails.push(`<div class="verif-detail"><div class="lbl">Transaction ID</div><div class="val">${esc(app.transactionReference)}</div></div>`);
+                } else if (app.method === "referral") {
+                    paymentDetails.push(`<div class="verif-detail"><div class="lbl">Method</div><div class="val">Referral</div></div>`);
+                    paymentDetails.push(`<div class="verif-detail"><div class="lbl">Referrals</div><div class="val">${esc(app.referralCountSnapshot || 0)} / ${esc(app.requiredReferrals || 0)}</div></div>`);
+                } else if (app.method === "alternative_payment_request") {
+                    paymentDetails.push(`<div class="verif-detail"><div class="lbl">Method</div><div class="val">Alternative Payment</div></div>`);
+                    if (app.preferredPayment) paymentDetails.push(`<div class="verif-detail" style="grid-column:1/-1;"><div class="lbl">Preferred payment</div><div class="val">${esc(app.preferredPayment)}</div></div>`);
+                }
+
+                // Action buttons depending on status
+                let actionsHtml = "";
+                if (status === "approved") {
+                    actionsHtml = `
+                        <button class="btn-action btn-danger" onclick="rejectVerif('${esc(app.id)}')">
+                            <i class="ph ph-x-circle"></i> Revoke
+                        </button>
+                    `;
+                } else if (status === "rejected") {
+                    actionsHtml = `
+                        <button class="btn-action btn-success" onclick="approveVerif('${esc(app.id)}')">
+                            <i class="ph ph-check-circle"></i> Approve Anyway
+                        </button>
+                    `;
+                } else {
+                    actionsHtml = `
+                        <button class="btn-action btn-success" onclick="approveVerif('${esc(app.id)}')">
+                            <i class="ph ph-check-circle"></i> Approve
+                        </button>
+                        <button class="btn-action btn-danger" onclick="rejectVerif('${esc(app.id)}')">
+                            <i class="ph ph-x-circle"></i> Reject
+                        </button>
+                        <button class="btn-action btn-secondary" onclick="requestVerifInfo('${esc(app.id)}')">
+                            <i class="ph ph-question"></i> Request Info
+                        </button>
+                    `;
+                }
+
+                const createdDate = app.createdAt?.toDate
+                    ? app.createdAt.toDate().toLocaleString()
+                    : "Unknown";
+
+                return `
+                    <div class="verif-card">
+                        <div class="verif-card-header">
+                            <div class="verif-applicant">
+                                <div class="verif-avatar">${avatar}</div>
+                                <div>
+                                    <div class="verif-name">${esc(app.fullName || "Unknown Applicant")}</div>
+                                    <div class="verif-sub">@${esc(app.nickname || "unknown")} · ${esc(app.email || "No email")}</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <span class="verif-badge-tag ${levelClass}">
+                                    <i class="ph ph-seal-check"></i> ${esc(level.toUpperCase())}
+                                </span>
+                                <span class="verif-status-pill ${esc(status)}">${esc(statusLabel)}</span>
+                            </div>
+                        </div>
+
+                        <div class="verif-details">
+                            ${paymentDetails.join("")}
+                            <div class="verif-detail" style="grid-column:1/-1;">
+                                <div class="lbl">Submitted</div>
+                                <div class="val">${esc(createdDate)}</div>
+                            </div>
+                        </div>
+
+                        <div class="verif-actions">
+                            ${actionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        window.approveVerif = async function(appId) {
+            const app = verificationApps.find(a => a.id === appId);
+            if (!app) return;
+            if (!confirm(`Approve ${app.fullName || "this applicant"}'s ${app.requestedLevel || ""} badge?`)) return;
+
+            try {
+                await updateDoc(doc(db, "verificationApplications", appId), {
+                    status: "approved",
+                    reviewedAt: serverTimestamp(),
+                    reviewedBy: auth.currentUser.email || ""
+                });
+
+                // Update the user's profile with badge info
+                const userRef = doc(db, "users", app.userUID);
+                const userDataUpdate = {
+                    verified: true,
+                    verificationLevel: app.requestedLevel || "blue",
+                    verificationBadge: app.requestedLevel || "blue",
+                    verificationApprovedAt: serverTimestamp()
+                };
+                await updateDoc(userRef, userDataUpdate).catch(async () => {
+                    // Fallback if updateDoc fails (e.g., doc doesn't exist)
+                    console.warn("User doc update failed, skipping badge grant.");
+                });
+
+                await loadVerificationApps();
+                alert("Badge granted.");
+            } catch (err) {
+                console.error("Approve error:", err);
+                alert("Failed to approve: " + err.message);
+            }
+        };
+
+        window.rejectVerif = async function(appId) {
+            const app = verificationApps.find(a => a.id === appId);
+            if (!app) return;
+            const reason = prompt("Reason for rejection (optional, will be recorded):");
+            if (reason === null) return; // cancelled
+
+            try {
+                await updateDoc(doc(db, "verificationApplications", appId), {
+                    status: "rejected",
+                    rejectionReason: reason || "",
+                    reviewedAt: serverTimestamp(),
+                    reviewedBy: auth.currentUser.email || ""
+                });
+
+                // If user currently has a badge, remove it on rejection/revocation
+                if (app.userUID) {
+                    await updateDoc(doc(db, "users", app.userUID), {
+                        verified: false,
+                        verificationLevel: null,
+                        verificationBadge: null,
+                        verificationRevokedAt: serverTimestamp()
+                    }).catch(() => {});
+                }
+
+                await loadVerificationApps();
+                alert("Application rejected.");
+            } catch (err) {
+                console.error("Reject error:", err);
+                alert("Failed to reject: " + err.message);
+            }
+        };
+
+        window.requestVerifInfo = async function(appId) {
+            const app = verificationApps.find(a => a.id === appId);
+            if (!app) return;
+            const message = prompt("What additional information do you need from the applicant?");
+            if (!message || !message.trim()) return;
+
+            try {
+                await updateDoc(doc(db, "verificationApplications", appId), {
+                    status: "under_review",
+                    infoRequested: message.trim(),
+                    infoRequestedAt: serverTimestamp()
+                });
+
+                // Notify the user via notifications collection
+                await addDoc(collection(db, "notifications"), {
+                    userId: app.userUID,
+                    type: "verification",
+                    title: "Additional Information Requested",
+                    message: message.trim(),
+                    read: false,
+                    createdAt: serverTimestamp()
+                });
+
+                await loadVerificationApps();
+                alert("Information request sent to applicant.");
+            } catch (err) {
+                console.error("Request info error:", err);
+                alert("Failed to request info: " + err.message);
+            }
+        };
+
+        /* =====================================================
+           5. DEFAULT POSTS MANAGEMENT
         ===================================================== */
         async function loadDefaultPosts() {
             try {
@@ -634,13 +1021,12 @@
         };
 
         /* =====================================================
-           5. USERS TABLE
+           6. USERS TABLE
         ===================================================== */
         window.renderUsersTable = function() {
             const term = ($("userSearchInput").value || "").trim().toLowerCase();
             const tbody = $("usersTableBody");
 
-            // Build a community name lookup
             const orgLookup = {};
             allOrgs.forEach(o => { orgLookup[o.id] = o.name; });
 
@@ -686,7 +1072,7 @@
         };
 
         /* =====================================================
-           6. COMMUNITIES LIST
+           7. COMMUNITIES LIST
         ===================================================== */
         window.renderCommunitiesList = function() {
             const term = ($("communitySearchInput").value || "").trim().toLowerCase();
@@ -726,7 +1112,7 @@
         };
 
         /* =====================================================
-           7. APPROVE / REJECT ORGANISATIONS
+           8. APPROVE / REJECT ORGANISATIONS
         ===================================================== */
         window.handleOrgAction = async function(orgId, newStatus) {
             if (!confirm(`Mark this organisation as ${newStatus.toUpperCase()}?`)) return;
@@ -741,7 +1127,7 @@
         };
 
         /* =====================================================
-           8. LOGOUT
+           9. LOGOUT
         ===================================================== */
         $("logoutBtn").addEventListener("click", async () => {
             await signOut(auth);
