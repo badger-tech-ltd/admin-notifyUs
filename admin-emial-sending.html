@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Email Sending | NotifyUs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<style>
+:root {
+    --primary:#155eef;
+    --dark:#101828;
+    --muted:#667085;
+    --border:#e4e7ec;
+    --bg:#f5f7fb;
+    --white:#fff;
+    --success:#067647;
+    --danger:#b42318;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+header{
+    background:#fff;
+    padding:17px 5%;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.brand{font-weight:800;font-size:18px}
+.brand span{color:var(--primary)}
+.header-actions{display:flex;gap:9px;align-items:center}
+button{
+    border:0;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:700;
+}
+.btn{
+    padding:11px 15px;
+    border-radius:9px;
+    font-size:13px;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-secondary{background:#fff;border:1px solid var(--border);color:var(--dark)}
+.btn-danger{background:#fee4e2;color:var(--danger)}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{
+    max-width:1200px;
+    margin:28px auto;
+    padding:0 18px 50px;
+}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:25px;margin-bottom:7px}
+.page-heading p{font-size:13px;color:var(--muted);line-height:1.6}
+.layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);
+    gap:20px;
+    align-items:start;
+}
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:18px;
+}
+.card h2{font-size:16px;margin-bottom:17px}
+.field{margin-bottom:15px}
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+input,textarea,select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-family:inherit;
+    font-size:13px;
+    outline:none;
+    background:#fff;
+}
+input:focus,textarea:focus{border-color:var(--primary)}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+small,.hint{
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.5;
+}
+.two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+.preview-frame{
+    width:100%;
+    min-height:480px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#fff;
+}
+.preview-frame iframe{
+    width:100%;
+    height:480px;
+    border:0;
+    border-radius:10px;
+}
+.status{
+    display:none;
+    padding:13px;
+    margin:15px 0;
+    border-radius:9px;
+    font-size:13px;
+    line-height:1.6;
+}
+.status.show{display:block}
+.status.success{background:#ecfdf3;color:var(--success)}
+.status.error{background:#fef3f2;color:var(--danger)}
+.status.info{background:#eff8ff;color:#175cd3}
+.notice{
+    padding:12px;
+    background:#fffaeb;
+    border:1px solid #fedf89;
+    border-radius:9px;
+    color:#93370d;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:16px;
+}
+#appContent{display:none}
+#loginMessage{
+    max-width:450px;
+    margin:80px auto;
+    padding:30px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    text-align:center;
+}
+#loginMessage p{font-size:13px;color:var(--muted);margin:12px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){
+    .layout{grid-template-columns:1fr}
+    header{padding:14px}
+    main{margin:20px auto}
+}
+@media(max-width:480px){
+    .two{grid-template-columns:1fr}
+    .card{padding:16px}
+    .page-heading h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">NOTIFY US <span>WE CHAT</span></div>
+    <div class="header-actions">
+        <button class="btn btn-secondary" onclick="location.href='index.html'">Home</button>
+        <button class="btn btn-danger" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+</header>
+
+<div id="loginMessage">
+    <h2>Admin Email Centre</h2>
+    <p id="loginStatus">Checking administrator access...</p>
+</div>
+
+<div id="appContent">
+<main>
+
+    <div class="page-heading">
+        <h1>Manual Email Sending</h1>
+        <p>Compose, preview and send official NotifyUs emails to individual recipients.</p>
+    </div>
+
+    <div class="notice">
+        <strong>Administrator use only.</strong>
+        Enter the correct recipient details and preview your email before sending.
+        Sending requires an authenticated administrator account.
+    </div>
+
+    <div class="layout">
+
+        <section>
+
+            <div class="card">
+                <h2>1. Recipient information</h2>
+
+                <div class="field">
+                    <label>Recipient's full name</label>
+                    <input id="recipientName" placeholder="e.g. John Smith">
+                </div>
+
+                <div class="field">
+                    <label>Recipient's email address *</label>
+                    <input id="recipientEmail" type="email" placeholder="example@gmail.com" required>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. Compose your email</h2>
+
+                <div class="field">
+                    <label>Email subject *</label>
+                    <input id="emailSubject" maxlength="200"
+                           placeholder="e.g. Welcome to NotifyUs">
+                </div>
+
+                <div class="field">
+                    <label>Email heading *</label>
+                    <input id="emailHeading" placeholder="e.g. Welcome aboard!">
+                </div>
+
+                <div class="field">
+                    <label>Message *</label>
+                    <textarea id="emailMessage"
+                    placeholder="Write your email message here..."></textarea>
+                    <small>Use a blank line to separate paragraphs.</small>
+                </div>
+
+                <div class="field">
+                    <label>Optional image URL</label>
+                    <input id="imageUrl" type="url"
+                           placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="field">
+                    <label>Optional button text</label>
+                    <input id="buttonText" placeholder="e.g. View Announcement">
+                </div>
+
+                <div class="field">
+                    <label>Button destination URL</label>
+                    <input id="buttonUrl" type="url"
+                           placeholder="https://notifyuswechat.com">
+                </div>
+
+                <div class="field">
+                    <label>Closing / signature</label>
+                    <input id="signature" value="NotifyUs We Chat Administration">
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="previewBtn">Preview Email</button>
+                    <button class="btn btn-secondary" id="clearBtn">Clear Form</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Security verification</h2>
+                <div class="hint" style="margin-bottom:12px">
+                    Complete the verification before sending.
+                </div>
+
+                <div class="cf-turnstile"
+                     data-sitekey="0x4AAAAAAG2te920lxHl6MRJ">
+                </div>
+
+                <div id="sendStatus" class="status"></div>
+
+                <button class="btn btn-primary" id="sendBtn"
+                        style="width:100%;margin-top:18px">
+                    Send Email
+                </button>
+
+                <p class="hint">
+                    Resend acceptance does not by itself mean the recipient's
+                    email server has delivered the message. Check delivery
+                    events in the email monitoring system.
+                </p>
+            </div>
+
+        </section>
+
+        <aside>
+            <div class="card">
+                <h2>Email Preview</h2>
+                <div class="preview-frame">
+                    <iframe id="emailPreview" title="Email preview"></iframe>
+                </div>
+                <p class="hint">This is an approximate preview of the email layout.</p>
+            </div>
+        </aside>
+
+    </div>
+</main>
+</div>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged,signOut} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDpsMtyCLLzLHQ1tqdvgYczBqqNqTIuBUQ",
+    authDomain: "notify-us-we-chat.firebaseapp.com",
+    databaseURL: "https://notify-us-we-chat-default-rtdb.firebaseio.com",
+    projectId: "notify-us-we-chat",
+    storageBucket: "notify-us-we-chat.firebasestorage.app",
+    messagingSenderId: "791536387032",
+    appId: "1:791536387032:web:5a1aad497b4ebbc4a3e8ad",
+    measurementId: "G-0PL9C5GG1W"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const ALLOWED_EMAILS = [
+    "byamukamambabazimentor@gmail.com",
+    "notifyuswechat@gmail.com"
+];
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+
+onAuthStateChanged(auth, user => {
+    if (!user) {
+        $("loginStatus").textContent =
+            "Please sign in with your administrator account first.";
+        $("appContent").style.display = "none";
+        return;
+    }
+
+    if (!ALLOWED_EMAILS.includes((user.email || "").toLowerCase())) {
+        $("loginStatus").textContent =
+            "Access denied. This account is not an authorised administrator.";
+        signOut(auth);
+        return;
+    }
+
+    currentUser = user;
+    $("loginMessage").style.display = "none";
+    $("appContent").style.display = "block";
+    $("logoutBtn").style.display = "inline-block";
+});
+
+$("logoutBtn").onclick = async () => {
+    await signOut(auth);
+    location.reload();
+};
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function buildEmail() {
+    const name = escapeHTML($("recipientName").value.trim() || "there");
+    const heading = escapeHTML($("emailHeading").value.trim());
+    const message = escapeHTML($("emailMessage").value.trim())
+        .replace(/\n/g, "<br>");
+
+    const image = $("imageUrl").value.trim();
+    const buttonText = $("buttonText").value.trim();
+    const buttonUrl = $("buttonUrl").value.trim();
+    const signature = escapeHTML($("signature").value.trim());
+
+    let imageHTML = "";
+    if (image && /^https:\/\//i.test(image)) {
+        imageHTML = `
+            <img src="${escapeHTML(image)}"
+                 alt="Email image"
+                 style="width:100%;max-width:520px;border-radius:10px;
+                        display:block;margin:20px auto">
+        `;
+    }
+
+    let buttonHTML = "";
+    if (buttonText && buttonUrl && /^https:\/\//i.test(buttonUrl)) {
+        buttonHTML = `
+            <div style="text-align:center;margin:28px 0">
+                <a href="${escapeHTML(buttonUrl)}"
+                   style="background:#155eef;color:#fff;text-decoration:none;
+                          padding:14px 24px;border-radius:7px;
+                          font-weight:bold;display:inline-block">
+                    ${escapeHTML(buttonText)}
+                </a>
+            </div>
+        `;
+    }
+
+    return `
+    <!DOCTYPE html>
+    <html>
+    <body style="margin:0;background:#f2f4f7;
+                 font-family:Arial,sans-serif;color:#101828">
+      <div style="max-width:600px;margin:25px auto;background:#fff;
+                  border-radius:12px;overflow:hidden">
+        <div style="background:#102b54;padding:25px;text-align:center">
+          <div style="font-size:22px;color:white;font-weight:bold">
+            NOTIFY US WE CHAT
+          </div>
+          <div style="font-size:12px;color:#d0dcf0;margin-top:6px">
+            Everything in one app.
+          </div>
+        </div>
+
+        <div style="padding:30px 25px">
+          <p style="font-size:14px">Hello ${name},</p>
+
+          <h2 style="font-size:23px;margin:20px 0;color:#101828">
+            ${heading}
+          </h2>
+
+          <div style="font-size:15px;line-height:1.8;color:#475467">
+            ${message}
+          </div>
+
+          ${imageHTML}
+          ${buttonHTML}
+
+          <p style="font-size:14px;line-height:1.7;margin-top:25px">
+            ${signature}
+          </p>
+        </div>
+
+        <div style="background:#f9fafb;padding:20px;text-align:center;
+                    font-size:11px;color:#667085;line-height:1.8">
+          NotifyUs We Chat<br>
+          <a href="https://notifyuswechat.com"
+             style="color:#155eef">notifyuswechat.com</a><br>
+          Everything in one app.
+        </div>
+      </div>
+    </body>
+    </html>`;
+}
+
+function showPreview() {
+    const html = buildEmail();
+    $("emailPreview").srcdoc = html;
+}
+
+$("previewBtn").onclick = showPreview;
+
+$("clearBtn").onclick = () => {
+    if (!confirm("Clear all the email details?")) return;
+
+    [
+        "recipientName","recipientEmail","emailSubject",
+        "emailHeading","emailMessage","imageUrl",
+        "buttonText","buttonUrl"
+    ].forEach(id => $(id).value = "");
+
+    $("signature").value = "NotifyUs We Chat Administration";
+    $("emailPreview").srcdoc = "";
+    showStatus("", "");
+};
+
+function showStatus(message, type) {
+    const box = $("sendStatus");
+    box.textContent = message;
+    box.className = "status" + (message ? " show " + type : "");
+}
+
+$("sendBtn").onclick = async () => {
+    if (!currentUser) {
+        showStatus("Administrator login required.", "error");
+        return;
+    }
+
+    const to = $("recipientEmail").value.trim();
+    const subject = $("emailSubject").value.trim();
+    const heading = $("emailHeading").value.trim();
+    const message = $("emailMessage").value.trim();
+
+    if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+        showStatus("Enter a valid recipient email address.", "error");
+        return;
+    }
+
+    if (!subject || !heading || !message) {
+        showStatus("Subject, heading and message are required.", "error");
+        return;
+    }
+
+    const turnstileToken = window.turnstile?.getResponse();
+
+    if (!turnstileToken) {
+        showStatus("Complete the security verification first.", "error");
+        return;
+    }
+
+    if (!confirm("Send this email to " + to + "?")) return;
+
+    const btn = $("sendBtn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+        const idToken = await currentUser.getIdToken();
+
+        const response = await fetch(
+            "/.netlify/functions/resend-emails",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + idToken
+                },
+                body: JSON.stringify({
+                    to,
+                    subject,
+                    html: buildEmail(),
+                    text: $("emailMessage").value.trim(),
+                    turnstileToken
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Email sending failed.");
+        }
+
+        showStatus(
+            "Email accepted by Resend. Email ID: " +
+            (result.emailID || "Not provided") +
+            ". Check delivery status in your email monitoring system.",
+            "success"
+        );
+
+        if (window.turnstile) window.turnstile.reset();
+
+    } catch (error) {
+        console.error(error);
+        showStatus("Unable to send email: " + error.message, "error");
+        if (window.turnstile) window.turnstile.reset();
+
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Email";
+    }
+};
+
+showPreview();
+</script>
+
+</body>
+</html>
